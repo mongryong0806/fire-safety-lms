@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>특급 소방안전관리자 2027년 5월 대비 맞춤형 학습 웹앱 v2.1</title>
+  <meta name="description" content="특급 소방안전관리자 1차 객관식·2차 서술/계산·핵심 OX 대비 오프라인 PWA 맞춤형 학습 플랫폼" />
+  <meta name="theme-color" content="#102a43" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="특급 소방안전관리자 맞춤형 학습 플랫폼 v2.1" />
+  <meta property="og:description" content="교재 4권 연계 929문항 실전 문제은행 · 2차 계산기 4종 · 취약 단원 집중 학습 · 오프라인 PWA 지원" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d9e2ec;
+      --border-strong: #bcccdc;
+      --text: #102a43;
+      --text-muted: #486581;
+      --text-soft: #627d98;
+      --primary: #102a43;
+      --primary-accent: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --source-bg: #eef2ff;
+      --source-text: #3730a3;
+      --source-border: #c7d2fe;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(16, 42, 67, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .num, .kpi-val, .timer-box, .dday-badge {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-header {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom: 3px solid var(--danger);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin: 2px 0 0 0;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dday-badge {
+      background: #1e3a5f;
+      border: 1px solid #334e68;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fef3c7;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #0b1f33;
+      border: 1px solid #334e68;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 14px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .nav-tab.active {
+      color: var(--primary-accent);
+      border-bottom-color: var(--primary-accent);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .notice-banner {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary-accent);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .notice-banner strong {
+      color: var(--primary-accent);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--primary-accent); border-color: var(--primary-accent); color: #ffffff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #ffffff; }
+    .btn-warn { background: var(--warn); border-color: var(--warn); color: #ffffff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .badge-freq-hot { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .badge-freq-req { background: var(--primary-soft); color: var(--primary-accent); border: 1px solid #bfdbfe; }
+    .badge-freq-adv { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .badge-pass { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .badge-fail { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .badge-neutral { background: #f1f5f9; color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-source { background: var(--source-bg); color: var(--source-text); border: 1px solid var(--source-border); }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    select, input[type="date"], input[type="number"], input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .subtab-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .question-box {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 14px 0;
+      line-height: 1.6;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .choice-btn:hover { background: var(--surface-alt); border-color: var(--primary-accent); }
+    .choice-btn.selected { background: var(--primary-soft); border-color: var(--primary-accent); font-weight: 600; }
+    .choice-btn.correct { background: var(--success-soft); border-color: var(--success); color: #14532d; font-weight: 600; }
+    .choice-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: #7f1d1d; }
+
+    .choice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .explain-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .omr-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .omr-cell {
+      padding: 6px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .omr-cell.answered { background: var(--primary-soft); border-color: var(--primary-accent); color: var(--primary-accent); }
+    .omr-cell.current { outline: 2px solid var(--danger); }
+
+    .timer-box {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+    }
+
+    .ox-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .ox-statement {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 16px 0 22px;
+      line-height: 1.65;
+    }
+
+    .ox-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ox-btn {
+      padding: 16px;
+      font-size: 22px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .ox-btn-o:hover { border-color: var(--primary-accent); background: var(--primary-soft); color: var(--primary-accent); }
+    .ox-btn-x:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .keyword-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .toast-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      max-width: 380px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(16, 42, 67, 0.24);
+      display: none;
+    }
+
+    .toast-bar.show { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 67, 0.55);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(16, 42, 67, 0.25);
+    }
+
+    .modal-title { margin: 0 0 8px 0; font-size: 17px; font-weight: 700; }
+    .modal-body { margin: 0 0 18px 0; font-size: 14px; color: var(--text-muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .calc-formula {
+      font-family: "Consolas", "Courier New", monospace;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .step-list { margin: 8px 0 0 0; padding-left: 18px; font-size: 13px; }
+    .step-list li { margin-bottom: 4px; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .header-inner { padding: 12px 14px; }
+      .brand-title { font-size: 16px; }
+      .container { padding: 14px 12px 40px; }
+      .ox-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c2 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-4.2 2.5-5.7-.2 1.7.8 2.9 1.8 3.2C10.5 7 11 4.5 12 2z"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">특급 소방안전관리자 맞춤형 학습 플랫폼 v2.1</h1>
+          <p class="brand-sub">2027년 5월 시험 대비 · 특급 교재 4권 연계 증분형 문제은행 · 오프라인 완결형</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn btn-sm btn-success" id="headerExportLogBtn">학습 기록 내보내기 (JSON)</button>
+        <div class="dday-badge" id="headerDday">D-000</div>
+        <div class="mode-switch" role="group" aria-label="응시 모드 선택">
+          <button type="button" class="mode-btn active" id="modeFullBtn" data-mode="full">1차+2차 전체 준비</button>
+          <button type="button" class="mode-btn" id="modeSecondBtn" data-mode="second_only">1차 면제 · 2차 집중</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="주 메뉴">
+    <div class="nav-inner">
+      <button type="button" class="nav-tab active" data-tab="tab-dashboard">대시보드 · 시험기준</button>
+      <button type="button" class="nav-tab" data-tab="tab-module-a">모듈 A · 단원풀이 &amp; 모의고사</button>
+      <button type="button" class="nav-tab" data-tab="tab-module-b">모듈 B · 법령·수치 OX 암기</button>
+      <button type="button" class="nav-tab" data-tab="tab-module-c">모듈 C · 2차 계산기 &amp; 서술형</button>
+      <button type="button" class="nav-tab" data-tab="tab-module-d">모듈 D · 오답진단 &amp; 자료관리</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="notice-banner">
+        <strong>교재 4권 연계 실전 문제은행 v2.1:</strong> 특급 소방안전관리자 제1·2·3권 및 실무능력평가서의 목차·법령 수치·핵심 개념을 근거로 자체 재구성한 변형 문항(<span id="bannerTotalCounts">1차 객관식 538문항 + 2차 서술·실무 92문항 + 핵심 OX 299문항 = 총 929문항</span>)과 출처 태그를 탑재했습니다. <strong>취약 단원 집중 학습 모드</strong>와 <strong>학습 기록 내보내기(JSON)</strong>를 통해 취약 단원을 반복 정복할 수 있습니다.
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-label">목표 시험일 D-Day</div>
+          <div class="kpi-val" id="dashDdayText">D-000</div>
+          <div class="kpi-sub" style="margin-top:8px;">
+            <label for="examDateInput" style="font-size:12px; display:block; margin-bottom:4px;">목표일 수정 (자동 저장)</label>
+            <input type="date" id="examDateInput" value="2027-05-15" style="width:100%;" />
+          </div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">현재 응시 모드</div>
+          <div class="kpi-val" style="font-size:18px;" id="dashModeLabel">1차+2차 전체 준비</div>
+          <div class="kpi-sub" id="dashModeHint">1차 객관식(100문항/120분) + 2차 서술·계산(20문항/90분) 병행 전략</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">누적 풀이 · 정답률</div>
+          <div class="kpi-val" id="dashAccuracy">0%</div>
+          <div class="kpi-sub" id="dashSolvedCount">1차 풀이 0건 · OX 0건 · 2차 자가채점 0건</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">오답노트 · 북마크</div>
+          <div class="kpi-val" id="dashWrongCount">0건</div>
+          <div class="kpi-sub" id="dashBankCount">기본 탑재 문항 + 사용자 추가 0문항</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">특급 소방안전관리자 시험 기준 요약</h2>
+            <span class="badge badge-pass">합격: 과목 40점↑ · 평균 70점↑</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>과목 구성</th>
+                <th>문항 · 시간</th>
+                <th>합격 · 면제 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1차 시험</strong></td>
+                <td>제1과목(법령·재난관리)<br />제2과목(소방공학·시설기준)</td>
+                <td class="num">객관식 4지선다<br />100문항 (120분)</td>
+                <td>매 과목 40점 이상<br />평균 70점 이상 (합격 후 2년간 1차 면제)</td>
+              </tr>
+              <tr>
+                <td><strong>2차 시험</strong></td>
+                <td>제1과목(시설 구조·점검·계산)<br />제2과목(방화구획·점검·계획·피난)</td>
+                <td class="num">서술·계산형<br />20문항 (90분)</td>
+                <td>매 과목 40점 이상<br />전 과목 평균 70점 이상 최종 합격</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">모드별 추천 학습 동선 &amp; 취약 집중</h2>
+            <span class="badge badge-freq-req" id="dashFocusBadge">전 과목 균형</span>
+          </div>
+          <div id="dashRecommendationBody" style="font-size:14px; line-height:1.7;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <button type="button" class="btn btn-warn" id="dashWeakFocusBtn">취약 단원 집중 학습 시작</button>
+            <button type="button" class="btn btn-primary" data-jump="tab-module-a">모듈 A: 1차 풀이·모의고사</button>
+            <button type="button" class="btn" data-jump="tab-module-b">모듈 B: OX 스피드 암기</button>
+            <button type="button" class="btn" data-jump="tab-module-c">모듈 C: 2차 계산기·서술형</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">과목·단원별 출제비중 마스터 맵</h2>
+          <span style="font-size:12px; color:var(--text-soft);">단원을 클릭하면 해당 단원 집중 학습으로 바로 이동합니다.</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>과목</th>
+                <th>핵심 단원</th>
+                <th>주요 출제 키워드</th>
+                <th>탑재 문항</th>
+                <th>정답률</th>
+                <th>바로가기</th>
+              </tr>
+            </thead>
+            <tbody id="dashUnitMapBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MODULE A ==================== -->
+    <section id="tab-module-a" class="tab-panel">
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" id="subStudyBtn" data-sub="study">단원·빈도 집중 학습 (즉시 해설)</button>
+        <button type="button" class="subtab-btn" id="subMockBtn" data-sub="mock">실전 동형 모의고사 (타이머 · OMR · 과락 판정)</button>
+      </div>
+
+      <!-- Module A-1: Study -->
+      <div id="moduleA-study">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="studyBookFilter">교재 권:</label>
+            <select id="studyBookFilter">
+              <option value="ALL">전체</option>
+              <option value="제1권">제1권</option>
+              <option value="제2권">제2권</option>
+              <option value="제3권">제3권</option>
+              <option value="실무능력평가서">실무능력평가서</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="studySubjectFilter">과목:</label>
+            <select id="studySubjectFilter">
+              <option value="ALL">전체 (1차)</option>
+              <option value="1차-1과목">1차-1과목 (법령·재난)</option>
+              <option value="1차-2과목">1차-2과목 (공학·시설)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="studyUnitFilter">단원:</label>
+            <select id="studyUnitFilter">
+              <option value="ALL">전체 단원</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="studyFreqFilter">출제빈도:</label>
+            <select id="studyFreqFilter">
+              <option value="ALL">전체 빈도</option>
+              <option value="최빈출">최빈출</option>
+              <option value="필수">필수</option>
+              <option value="심화">심화</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="studyStatusFilter">상태·모드:</label>
+            <select id="studyStatusFilter">
+              <option value="ALL">전체</option>
+              <option value="WEAK_FOCUS">취약 단원 집중 학습</option>
+              <option value="UNSOLVED">미풀이만</option>
+              <option value="WRONG">오답만</option>
+              <option value="BOOKMARK">북마크만</option>
+            </select>
+          </div>
+          <div style="margin-left:auto; font-size:13px; color:var(--text-muted);" id="studyCounter">0 / 0</div>
+        </div>
+
+        <div id="studyQuestionArea"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <button type="button" class="btn" id="studyPrevBtn">← 이전 문항</button>
+          <span style="font-size:12px; color:var(--text-soft);">키보드 단축키: 1~4 선지 선택 · ← / → 문항 이동</span>
+          <button type="button" class="btn btn-primary" id="studyNextBtn">다음 문항 →</button>
+        </div>
+      </div>
+
+      <!-- Module A-2: Mock Exam -->
+      <div id="moduleA-mock" style="display:none;">
+        <div class="card" id="mockSetupCard">
+          <div class="card-header">
+            <h2 class="card-title">1차 실전 동형 모의고사 생성기</h2>
+            <span class="badge badge-freq-hot">1과목 50% : 2과목 50% 자동 조합</span>
+          </div>
+          <p style="margin:0 0 14px 0; font-size:14px; color:var(--text-muted);">
+            실제 출제 비율(제1과목 50% · 제2과목 50%)로 문항을 무작위 추출하여 타이머와 OMR 답안지로 실전 응시를 진행합니다. 제출 시 과목별 40점 과락 여부와 평균 70점 합격 여부를 자동 판정합니다.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <label for="mockSizeSelect" style="font-size:14px; font-weight:600;">문항 수:</label>
+            <select id="mockSizeSelect">
+              <option value="20">20문항 미니 (24분 · 과목당 10문항)</option>
+              <option value="40" selected>40문항 하프 (48분 · 과목당 20문항)</option>
+              <option value="100">100문항 실전 풀세트 (120분 · 과목당 50문항)</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="startMockBtn">모의고사 시작</button>
+          </div>
+        </div>
+
+        <div id="mockActiveArea" style="display:none;">
+          <div class="exam-layout">
+            <div>
+              <div id="mockQuestionBox" class="question-box"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <button type="button" class="btn" id="mockPrevBtn">← 이전</button>
+                <span style="font-size:12px; color:var(--text-soft);">단축키: 1~4 답안 마킹 · ← / → 이동</span>
+                <button type="button" class="btn btn-primary" id="mockNextBtn">다음 →</button>
+              </div>
+            </div>
+            <aside class="card">
+              <div class="kpi-label">남은 시간</div>
+              <div class="timer-box" id="mockTimerDisplay">00:00</div>
+              <div style="margin-top:12px; font-size:12px; color:var(--text-muted);" id="mockProgressText">마킹: 0 / 40</div>
+              <div class="omr-grid" id="mockOmrGrid"></div>
+              <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+                <button type="button" class="btn btn-danger" id="submitMockBtn">답안지 최종 제출 및 채점</button>
+                <button type="button" class="btn btn-sm" id="abortMockBtn">응시 중단</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="mockResultArea" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MODULE B (OX) ==================== -->
+    <section id="tab-module-b" class="tab-panel">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="oxBookFilter">교재 권:</label>
+          <select id="oxBookFilter">
+            <option value="ALL">전체</option>
+            <option value="제1권">제1권</option>
+            <option value="제2권">제2권</option>
+            <option value="제3권">제3권</option>
+            <option value="실무능력평가서">실무능력평가서</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="oxUnitFilter">단원:</label>
+          <select id="oxUnitFilter">
+            <option value="ALL">전체 단원</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="oxModeFilter">출제 모드:</label>
+          <select id="oxModeFilter">
+            <option value="ALL">전체 카드 (200문항+)</option>
+            <option value="WEAK_FOCUS">취약 단원 집중 학습</option>
+            <option value="WRONG_ONLY">틀린 카드만 즉시 반복</option>
+            <option value="HOT_ONLY">최빈출 수치만</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-sm" id="oxShuffleBtn">카드 섞기</button>
+        <div style="margin-left:auto; display:flex; gap:10px; font-size:13px;">
+          <span>연속 정답: <strong class="num" id="oxStreak">0</strong></span>
+          <span>오답 대기: <strong class="num" id="oxWrongQueueCount" style="color:var(--danger);">0</strong></span>
+        </div>
+      </div>
+
+      <div class="ox-card" id="oxCardBox"></div>
+    </section>
+
+    <!-- ==================== TAB 4: MODULE C (2ND EXAM) ==================== -->
+    <section id="tab-module-c" class="tab-panel">
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" id="subCalcBtn" data-sub2="calc">2차 계산 공식 랜덤 생성기 (4종)</button>
+        <button type="button" class="subtab-btn" id="subEssayBtn" data-sub2="essay">2차 서술·실무 백지 인출 &amp; 키워드 자가채점</button>
+      </div>
+
+      <!-- Module C-1: 4 Calculators -->
+      <div id="moduleC-calc">
+        <div class="subtab-bar">
+          <button type="button" class="btn btn-primary calc-tab-btn" id="calc-pump-power" data-calc="pump">① 펌프 소요동력 (P)</button>
+          <button type="button" class="btn calc-tab-btn" id="calc-hydrant-water" data-calc="hydrant">② 옥내소화전 고층 수원</button>
+          <button type="button" class="btn calc-tab-btn" id="calc-sprinkler-water" data-calc="sprinkler">③ 스프링클러 고층 수원</button>
+          <button type="button" class="btn calc-tab-btn" id="calc-pipe-velocity" data-calc="velocity">④ 배관 평균 유속 (v)</button>
+        </div>
+
+        <div class="card" id="calcWorkspace">
+          <div class="card-header">
+            <h2 class="card-title" id="calcTitle">펌프 전동기 소요동력 계산</h2>
+            <button type="button" class="btn btn-sm" id="calcNewProblemBtn">새 랜덤 문제 출제</button>
+          </div>
+          <div class="calc-formula" id="calcFormulaText">P = (0.163 × Q × H × K) / η [kW]</div>
+          <p id="calcProblemDesc" style="font-size:15px; font-weight:600; margin:0 0 14px 0;"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <label for="calcUserAnswer" style="font-size:14px; font-weight:600;">정답 입력:</label>
+            <input type="number" step="0.01" id="calcUserAnswer" placeholder="소수 둘째 자리까지 입력" style="width:200px;" />
+            <span id="calcUnitLabel" style="font-weight:700; color:var(--text-muted);">kW</span>
+            <button type="button" class="btn btn-primary" id="calcCheckBtn">자동 채점</button>
+            <button type="button" class="btn" id="calcRevealBtn">단계별 풀이 보기</button>
+          </div>
+          <div id="calcFeedback" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Module C-2: Essay Recall -->
+      <div id="moduleC-essay" style="display:none;">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="s2BookFilter">교재 권:</label>
+            <select id="s2BookFilter">
+              <option value="ALL">전체</option>
+              <option value="제1권">제1권</option>
+              <option value="제2권">제2권</option>
+              <option value="제3권">제3권</option>
+              <option value="실무능력평가서">실무능력평가서</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="s2SubjectFilter">과목:</label>
+            <select id="s2SubjectFilter">
+              <option value="ALL">전체 (2차)</option>
+              <option value="2차-1과목">2차-1과목 (구조·점검·계산)</option>
+              <option value="2차-2과목">2차-2과목 (방화구획·계획·피난)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="s2FreqFilter">빈도:</label>
+            <select id="s2FreqFilter">
+              <option value="ALL">전체</option>
+              <option value="최빈출">최빈출</option>
+              <option value="필수">필수</option>
+              <option value="심화">심화</option>
+            </select>
+          </div>
+          <div style="margin-left:auto; font-size:13px; color:var(--text-muted);" id="s2Counter">1 / 80</div>
+        </div>
+
+        <div class="card" id="s2CardBox"></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <button type="button" class="btn" id="s2PrevBtn">← 이전 서술 문항</button>
+          <button type="button" class="btn btn-primary" id="s2NextBtn">다음 서술 문항 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MODULE D ==================== -->
+    <section id="tab-module-d" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">단원별 정답률 · 과락 위험 진단 (SVG 차트)</h2>
+            <span class="badge badge-neutral">40% 미만 위험 · 70% 이상 안정</span>
+          </div>
+          <div id="unitChartContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">지속 학습 로그 내보내기 · 복원자료 관리</h2>
+            <span class="badge badge-freq-req">JSON / CSV 지원</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin:0 0 12px 0;">
+            학습 기록을 <code>learning_log_YYYYMMDD.json</code>으로 내보내 취약 단원 자동 분석 및 추가 출제 루프에 연동할 수 있습니다. 또한 개인 보유 복원자료(JSON/CSV)를 불러와 통합 학습할 수 있습니다.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <button type="button" class="btn btn-success" id="exportLearningLogBtn">학습 기록 내보내기 (JSON)</button>
+            <label class="btn btn-primary" for="importFileInput">JSON/CSV 파일 불러오기</label>
+            <input type="file" id="importFileInput" accept=".json,.csv" style="display:none;" />
+            <button type="button" class="btn" id="dlSampleJsonBtn">샘플 JSON 다운로드</button>
+            <button type="button" class="btn" id="dlSampleCsvBtn">샘플 CSV 다운로드</button>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn" id="exportBackupBtn">전체 상태 백업 내보내기 (.json)</button>
+            <button type="button" class="btn btn-danger" id="openResetModalBtn">학습 기록 초기화</button>
+          </div>
+          <div id="importResultMsg" style="margin-top:10px; font-size:13px; color:var(--text-muted);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">개인 오답노트 &amp; 북마크 목록</h2>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-primary" id="noteFilterWrongBtn">오답노트만</button>
+            <button type="button" class="btn btn-sm" id="noteFilterBookmarkBtn">북마크만</button>
+          </div>
+        </div>
+        <div id="wrongNotesContainer"></div>
+      </div>
+    </section>
+  </main>
+  <footer style="max-width:1240px;margin:0 auto;padding:18px 16px 36px;border-top:1px solid #d9e2ec;font-size:12px;color:#627d98;line-height:1.6;">
+    <div><strong>법령·비공식 학습 보조 면책 고지:</strong> 본 플랫폼은 한국소방안전원 공식 기출문제지가 아니며, 출제기준 및 법령·교재 핵심 개념을 근거로 자체 재구성한 개인 학습 보조용 웹 애플리케이션입니다. 실제 시험 응시 전 반드시 최신 개정 소방관계법령 원문을 최종 확인하시기 바랍니다.</div>
+    <div style="margin-top:4px;">빌드 버전: <span class="num">v2.1-prod-d2cc15bc42</span> · 오프라인 PWA 지원 · 모든 학습 기록은 사용자 브라우저 저장소에만 보관됩니다.</div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <!-- In-page Confirmation Modal (No native alert/confirm/prompt) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="confirmModalTitle">학습 기록 초기화 확인</h3>
+      <p class="modal-body" id="confirmModalBody">
+        풀이 이력, 오답노트, 북마크, OX 기록, 2차 자가채점 점수 및 추가 불러오기 문항이 모두 초기화됩니다. 계속하시겠습니까?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="confirmModalCancelBtn">취소</button>
+        <button type="button" class="btn btn-danger" id="confirmModalOkBtn">초기화 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Question Bank Loader Banner (file:// fallback if needed) -->
+  <div id="qbankLoadBanner" style="display:none;max-width:1240px;margin:12px auto;padding:12px 16px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:13px;">
+    <strong>로컬 파일 직접 열기 안내:</strong> 브라우저 보안 정책으로 외부 JSON 자동 로드가 제한되었습니다. <code>data/qbank_v2_1.json</code> 파일을 선택해 불러오세요.
+    <label class="btn btn-sm btn-primary" for="localQbankFileInput" style="margin-left:8px;">data/qbank_v2_1.json 열기</label>
+    <input type="file" id="localQbankFileInput" accept=".json" style="display:none;" />
+  </div>
+  <script src="./data/qbank_v2_1.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "special_fire_safety_v2_1_state";
+
+      let BASE_MC = [];
+      let BASE_S2 = [];
+      let BASE_OX = [];
+
+      const defaultState = () => ({
+        examDate: "2027-05-15",
+        mode: "full",
+        mcRecords: {},
+        mcBookmarks: {},
+        oxRecords: {},
+        oxWrongIds: [],
+        oxStreak: 0,
+        s2Scores: {},
+        s2Drafts: {},
+        learningEvents: [],
+        customMc: [],
+        customOx: [],
+        customS2: [],
+        mockHistory: []
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed);
+        } catch (_err) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          showToast("브라우저 저장공간 제한으로 일부 기록이 저장되지 않았습니다.");
+        }
+      }
+
+      function recordLearningEvent(qId, isCorrect, weakTag, note) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        if (!Array.isArray(state.learningEvents)) state.learningEvents = [];
+        state.learningEvents.push({
+          q_id: qId,
+          user_correct: isCorrect ? 1 : 0,
+          elapsed_ms: 0,
+          weak_tag: weakTag || "",
+          feedback_note: note || "",
+          session_date: yyyy + "-" + mm + "-" + dd
+        });
+        if (state.learningEvents.length > 5000) {
+          state.learningEvents = state.learningEvents.slice(-5000);
+        }
+      }
+
+      function getAllMc() { return BASE_MC.concat(state.customMc || []); }
+      function getAllS2() { return BASE_S2.concat(state.customS2 || []); }
+      function getAllOx() { return BASE_OX.concat(state.customOx || []); }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function freqBadgeClass(freq) {
+        if (freq === "최빈출") return "badge badge-freq-hot";
+        if (freq === "심화") return "badge badge-freq-adv";
+        return "badge badge-freq-req";
+      }
+
+      function sourceBadgeHtml(q) {
+        const ref = q.sourceRef || (q.bookLabel ? q.bookLabel + (q.pageNo ? " p." + q.pageNo : "") : "교재 연계");
+        return '<span class="badge badge-source">' + escapeHtml(ref) + "</span>";
+      }
+
+      function computeWeakPriority(q, localRec) {
+        let score = 0;
+        if (localRec && !localRec.isCorrect) score += 100;
+        if (typeof q.dbWrongCount === "number" && q.dbWrongCount > 0) score += q.dbWrongCount * 20;
+        if (typeof q.dbAttemptCount === "number" && q.dbAttemptCount > 0) {
+          score += Math.round((1 - (q.dbMasteryScore || 0)) * 60);
+        }
+        if (q.freq === "최빈출") score += 10;
+        return score;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastBar");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      // ======================== MODAL ========================
+      let modalConfirmCallback = null;
+      const modalBackdrop = document.getElementById("confirmModal");
+      function openModal(title, body, onConfirm) {
+        document.getElementById("confirmModalTitle").textContent = title;
+        document.getElementById("confirmModalBody").textContent = body;
+        modalConfirmCallback = onConfirm;
+        modalBackdrop.classList.add("open");
+      }
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        modalConfirmCallback = null;
+      }
+      document.getElementById("confirmModalCancelBtn").addEventListener("click", closeModal);
+      document.getElementById("confirmModalOkBtn").addEventListener("click", () => {
+        const fn = modalConfirmCallback;
+        closeModal();
+        if (typeof fn === "function") fn();
+      });
+
+      // ======================== NAVIGATION ========================
+      let activeTabId = "tab-dashboard";
+      function switchTab(tabId) {
+        activeTabId = tabId;
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === tabId);
+        });
+        document.querySelectorAll(".nav-tab").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tabId);
+        });
+        if (tabId === "tab-dashboard") renderDashboard();
+        if (tabId === "tab-module-a") renderStudyQuestion();
+        if (tabId === "tab-module-b") renderOxCard();
+        if (tabId === "tab-module-c") renderS2Question();
+        if (tabId === "tab-module-d") renderModuleD();
+      }
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+      });
+      document.getElementById("dashWeakFocusBtn").addEventListener("click", () => {
+        document.getElementById("studyBookFilter").value = "ALL";
+        document.getElementById("studySubjectFilter").value = "ALL";
+        populateStudyUnitOptions();
+        document.getElementById("studyUnitFilter").value = "ALL";
+        document.getElementById("studyStatusFilter").value = "WEAK_FOCUS";
+        studyIndex = 0;
+        setModuleASub("study");
+        switchTab("tab-module-a");
+        showToast("취약 단원 집중 학습 모드로 진입했습니다.");
+      });
+
+      // ======================== D-DAY & MODE ========================
+      function computeDday(dateStr) {
+        const now = new Date();
+        const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const parts = (dateStr || "2027-05-15").split("-").map(Number);
+        if (parts.length !== 3) return "D-Day";
+        const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const diffDays = Math.round((targetUtc - todayUtc) / 86400000);
+        if (diffDays > 0) return "D-" + diffDays;
+        if (diffDays === 0) return "D-Day";
+        return "D+" + Math.abs(diffDays);
+      }
+
+      function updateHeaderAndMode() {
+        const dday = computeDday(state.examDate);
+        document.getElementById("headerDday").textContent = dday;
+        document.getElementById("dashDdayText").textContent = dday;
+        document.getElementById("examDateInput").value = state.examDate;
+
+        const isSecond = state.mode === "second_only";
+        document.getElementById("modeFullBtn").classList.toggle("active", !isSecond);
+        document.getElementById("modeSecondBtn").classList.toggle("active", isSecond);
+        document.getElementById("dashModeLabel").textContent = isSecond
+          ? "1차 면제 · 2차 집중 준비"
+          : "1차+2차 전체 준비";
+        document.getElementById("dashModeHint").textContent = isSecond
+          ? "1차 합격 후 2년간 면제 적용 — 2차 계산 공식·서술형 키워드 인출에 집중"
+          : "1차 객관식(100문항/120분) + 2차 서술·계산(20문항/90분) 단계별 병행 전략";
+        document.getElementById("dashFocusBadge").textContent = isSecond ? "2차 서술·계산 집중" : "1차+2차 균형";
+
+        const recBody = document.getElementById("dashRecommendationBody");
+        if (isSecond) {
+          recBody.innerHTML =
+            "<ol style='margin:0; padding-left:18px;'>" +
+            "<li><strong>매일 계산 4종 랜덤 훈련 (모듈 C):</strong> 펌프 소요동력, 옥내소화전·스프링클러 고층 수원, 배관 유속 공식을 단위 환산 실수 없이 반복합니다.</li>" +
+            "<li><strong>서술·실무 백지 인출 (모듈 C):</strong> 실무능력평가서 연계 80+문항의 핵심 채점 키워드를 직접 서술하고 자가채점합니다.</li>" +
+            "<li><strong>취약 수치 OX 점검 (모듈 B):</strong> 오답률이 높은 취약 단원 수치만 집중 반복합니다.</li>" +
+            "</ol>";
+        } else {
+          recBody.innerHTML =
+            "<ol style='margin:0; padding-left:18px;'>" +
+            "<li><strong>교재 권별·단원별 집중 풀이 (모듈 A):</strong> 제1·2·3권 권별 필터로 교재 진도에 맞춰 400+ 객관식 문항을 풀이합니다.</li>" +
+            "<li><strong>OX 스피드 암기 (모듈 B):</strong> 혼동 수치·기한·층수·압력/방수량 200+ OX 카드로 매일 3분 인출 훈련합니다.</li>" +
+            "<li><strong>지속 학습 루프 (모듈 D):</strong> 학습 기록 JSON을 내보내 취약 단원 리포트와 추가 출제로 연결합니다.</li>" +
+            "</ol>";
+        }
+      }
+
+      document.getElementById("examDateInput").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.examDate = e.target.value;
+          saveState();
+          updateHeaderAndMode();
+          showToast("목표 시험일이 저장되었습니다.");
+        }
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          updateHeaderAndMode();
+          showToast(state.mode === "second_only" ? "1차 면제 · 2차 집중 모드로 전환했습니다." : "1차+2차 전체 준비 모드로 전환했습니다.");
+        });
+      });
+
+      // ======================== DASHBOARD ========================
+      const UNIT_DESCRIPTIONS = {
+        "화재예방법": "특급 기준(50층↑/200m↑ 아파트, 30층↑/120m↑/10만㎡ 일반), 선임30·신고14, 반기 종합점검",
+        "초고층재난관리법": "피난안전구역(30개층/준초고층 1/2±5층), 종합방재실(20㎡·3인), 총괄재난관리자",
+        "위험물안전관리법": "1~6류 성질, 제4류 지정수량(특수50·1석유200·알코올400·2석유1000) 및 배수 계산",
+        "재난안전법·화재통계": "예방·대비·대응·복구 4단계, 위기경보(관심·주의·경계·심각), 부주의·전기화재",
+        "연소·방폭공학": "플래시오버·백드래프트·BLEVE·보일오버, 위험도(U-L)/L, 분진폭발, 최소산소농도(MOC)",
+        "소화설비": "옥내소화전(0.17~0.7MPa/130L), 스프링클러(0.1~1.2MPa/80L), 펌프 140%/65%, 고층 수원",
+        "경보·피난·제연·소화활동설비": "경계구역 600㎡/50m, 제연 차압 40/12.5Pa·개방력 110N·풍속 0.7m/s, 송수구 0.5~1.0m"
+      };
+
+      function getUnitStats() {
+        const allMc = getAllMc();
+        const stats = {};
+        allMc.forEach((q) => {
+          if (!stats[q.unit]) {
+            stats[q.unit] = { subject: q.subject, unit: q.unit, total: 0, attempted: 0, correct: 0 };
+          }
+          stats[q.unit].total += 1;
+          const rec = state.mcRecords[q.id];
+          if (rec) {
+            stats[q.unit].attempted += 1;
+            if (rec.isCorrect) stats[q.unit].correct += 1;
+          }
+        });
+        return Object.values(stats);
+      }
+
+      function renderDashboard() {
+        updateHeaderAndMode();
+        const mcRecs = Object.values(state.mcRecords);
+        const mcSolved = mcRecs.length;
+        const mcCorrect = mcRecs.filter((r) => r.isCorrect).length;
+        const mcWrong = mcRecs.filter((r) => !r.isCorrect && !r.reviewed).length;
+        const oxSolved = Object.keys(state.oxRecords).length;
+        const s2Scored = Object.keys(state.s2Scores).length;
+        const acc = mcSolved > 0 ? Math.round((mcCorrect / mcSolved) * 100) : 0;
+
+        document.getElementById("dashAccuracy").textContent = acc + "%";
+        document.getElementById("dashSolvedCount").textContent =
+          "1차 풀이 " + mcSolved + "건 · OX " + oxSolved + "건 · 2차 채점 " + s2Scored + "건";
+        const bmCount = Object.keys(state.mcBookmarks).filter((k) => state.mcBookmarks[k]).length;
+        document.getElementById("dashWrongCount").textContent = mcWrong + "건 / ★" + bmCount;
+        const customTotal = (state.customMc || []).length + (state.customOx || []).length + (state.customS2 || []).length;
+        document.getElementById("dashBankCount").textContent =
+          "기본 " + (BASE_MC.length + BASE_S2.length + BASE_OX.length) + "문항 + 추가 " + customTotal + "문항";
+
+        const unitStats = getUnitStats();
+        const tbody = document.getElementById("dashUnitMapBody");
+        tbody.innerHTML = unitStats.map((u) => {
+          const pct = u.attempted > 0 ? Math.round((u.correct / u.attempted) * 100) : null;
+          const badge = pct === null
+            ? '<span class="badge badge-neutral">미응시</span>'
+            : pct < 40
+              ? '<span class="badge badge-fail">과락위험 ' + pct + '%</span>'
+              : pct < 70
+                ? '<span class="badge badge-freq-adv">보완 ' + pct + '%</span>'
+                : '<span class="badge badge-pass">안정 ' + pct + '%</span>';
+          return (
+            "<tr>" +
+            "<td><strong>" + escapeHtml(u.subject) + "</strong></td>" +
+            "<td>" + escapeHtml(u.unit) + "</td>" +
+            "<td style='color:var(--text-muted);'>" + escapeHtml(UNIT_DESCRIPTIONS[u.unit] || "교재 단원 연계 문항") + "</td>" +
+            "<td class='num'>" + u.total + "문항</td>" +
+            "<td>" + badge + "</td>" +
+            "<td><button type='button' class='btn btn-sm jump-unit-btn' data-unit='" + escapeHtml(u.unit) + "'>학습</button></td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        tbody.querySelectorAll(".jump-unit-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            document.getElementById("studyBookFilter").value = "ALL";
+            document.getElementById("studySubjectFilter").value = "ALL";
+            populateStudyUnitOptions();
+            document.getElementById("studyUnitFilter").value = b.dataset.unit;
+            document.getElementById("studyStatusFilter").value = "ALL";
+            studyIndex = 0;
+            setModuleASub("study");
+            switchTab("tab-module-a");
+          });
+        });
+      }
+
+      // ======================== MODULE A: STUDY ========================
+      let studyIndex = 0;
+      let moduleASub = "study";
+
+      function setModuleASub(sub) {
+        moduleASub = sub;
+        document.getElementById("subStudyBtn").classList.toggle("active", sub === "study");
+        document.getElementById("subMockBtn").classList.toggle("active", sub === "mock");
+        document.getElementById("moduleA-study").style.display = sub === "study" ? "block" : "none";
+        document.getElementById("moduleA-mock").style.display = sub === "mock" ? "block" : "none";
+      }
+
+      document.getElementById("subStudyBtn").addEventListener("click", () => setModuleASub("study"));
+      document.getElementById("subMockBtn").addEventListener("click", () => setModuleASub("mock"));
+
+      function populateStudyUnitOptions() {
+        const subj = document.getElementById("studySubjectFilter").value;
+        const book = document.getElementById("studyBookFilter").value;
+        const unitSel = document.getElementById("studyUnitFilter");
+        const prevVal = unitSel.value;
+        const units = Array.from(new Set(
+          getAllMc()
+            .filter((q) => (subj === "ALL" || q.subject === subj) && (book === "ALL" || q.bookLabel === book))
+            .map((q) => q.unit)
+        ));
+        unitSel.innerHTML = '<option value="ALL">전체 단원</option>' +
+          units.map((u) => '<option value="' + escapeHtml(u) + '">' + escapeHtml(u) + "</option>").join("");
+        if (units.includes(prevVal)) unitSel.value = prevVal;
+      }
+
+      function getFilteredStudyList() {
+        const book = document.getElementById("studyBookFilter").value;
+        const subj = document.getElementById("studySubjectFilter").value;
+        const unit = document.getElementById("studyUnitFilter").value;
+        const freq = document.getElementById("studyFreqFilter").value;
+        const st = document.getElementById("studyStatusFilter").value;
+        let list = getAllMc().filter((q) => {
+          if (book !== "ALL" && q.bookLabel !== book) return false;
+          if (subj !== "ALL" && q.subject !== subj) return false;
+          if (unit !== "ALL" && q.unit !== unit) return false;
+          if (freq !== "ALL" && q.freq !== freq) return false;
+          const rec = state.mcRecords[q.id];
+          if (st === "UNSOLVED" && rec) return false;
+          if (st === "WRONG" && (!rec || rec.isCorrect || rec.reviewed)) return false;
+          if (st === "BOOKMARK" && !state.mcBookmarks[q.id]) return false;
+          return true;
+        });
+        if (st === "WEAK_FOCUS") {
+          list = list.slice().sort((a, b) => {
+            const pa = computeWeakPriority(a, state.mcRecords[a.id]);
+            const pb = computeWeakPriority(b, state.mcRecords[b.id]);
+            return pb - pa;
+          });
+        }
+        return list;
+      }
+
+      function renderStudyQuestion() {
+        const list = getFilteredStudyList();
+        const area = document.getElementById("studyQuestionArea");
+        if (list.length === 0) {
+          document.getElementById("studyCounter").textContent = "0 / 0";
+          area.innerHTML = '<div class="card" style="text-align:center; padding:32px; color:var(--text-muted);">선택한 필터 조건에 해당하는 문항이 없습니다. 필터를 변경해 보세요.</div>';
+          return;
+        }
+        if (studyIndex >= list.length) studyIndex = list.length - 1;
+        if (studyIndex < 0) studyIndex = 0;
+
+        const q = list[studyIndex];
+        const rec = state.mcRecords[q.id];
+        const isBm = !!state.mcBookmarks[q.id];
+        document.getElementById("studyCounter").textContent = (studyIndex + 1) + " / " + list.length;
+
+        const choicesHtml = q.choices.map((c, idx) => {
+          let cls = "choice-btn";
+          if (rec) {
+            if (idx === q.answer) cls += " correct";
+            else if (idx === rec.selected && !rec.isCorrect) cls += " wrong";
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-choice="' + idx + '">' +
+            '<span class="choice-num">' + (idx + 1) + "</span>" +
+            "<span>" + escapeHtml(c) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        const explainHtml = rec
+          ? '<div class="explain-box">' +
+            '<div style="font-weight:700; margin-bottom:4px; color:' + (rec.isCorrect ? "var(--success)" : "var(--danger)") + ';">' +
+            (rec.isCorrect ? "정답입니다." : "오답입니다. 정답은 " + (q.answer + 1) + "번입니다. (오답노트에 자동 누적됨)") +
+            "</div>" +
+            "<div>" + escapeHtml(q.explanation) + "</div>" +
+            "</div>"
+          : "";
+
+        area.innerHTML =
+          '<div class="question-box">' +
+          '<div class="q-meta">' +
+          '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">' +
+          '<span class="badge badge-neutral">' + escapeHtml(q.id) + "</span>" +
+          sourceBadgeHtml(q) +
+          '<span class="badge badge-neutral">' + escapeHtml(q.subject) + " · " + escapeHtml(q.unit) + "</span>" +
+          '<span class="' + freqBadgeClass(q.freq) + '">' + escapeHtml(q.freq) + "</span>" +
+          "</div>" +
+          '<button type="button" class="btn btn-sm" id="studyBookmarkBtn">' + (isBm ? "★ 북마크 해제" : "☆ 북마크") + "</button>" +
+          "</div>" +
+          '<p class="q-text">' + escapeHtml(q.question) + "</p>" +
+          '<div class="choices-list">' + choicesHtml + "</div>" +
+          explainHtml +
+          "</div>";
+
+        area.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = Number(btn.dataset.choice);
+            const isCorrect = chosen === q.answer;
+            state.mcRecords[q.id] = {
+              selected: chosen,
+              isCorrect: isCorrect,
+              reviewed: isCorrect,
+              updatedAt: new Date().toISOString()
+            };
+            recordLearningEvent(q.id, isCorrect, q.unit, "");
+            saveState();
+            renderStudyQuestion();
+          });
+        });
+
+        document.getElementById("studyBookmarkBtn").addEventListener("click", () => {
+          state.mcBookmarks[q.id] = !state.mcBookmarks[q.id];
+          saveState();
+          renderStudyQuestion();
+          showToast(state.mcBookmarks[q.id] ? "북마크에 추가했습니다." : "북마크를 해제했습니다.");
+        });
+      }
+
+      ["studyBookFilter", "studySubjectFilter", "studyUnitFilter", "studyFreqFilter", "studyStatusFilter"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          if (id === "studySubjectFilter" || id === "studyBookFilter") populateStudyUnitOptions();
+          studyIndex = 0;
+          renderStudyQuestion();
+        });
+      });
+
+      document.getElementById("studyPrevBtn").addEventListener("click", () => {
+        if (studyIndex > 0) { studyIndex -= 1; renderStudyQuestion(); }
+      });
+      document.getElementById("studyNextBtn").addEventListener("click", () => {
+        const list = getFilteredStudyList();
+        if (studyIndex < list.length - 1) { studyIndex += 1; renderStudyQuestion(); }
+      });
+
+      // ======================== MODULE A: MOCK EXAM ========================
+      let mockSession = null;
+      let mockTimerHandle = null;
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startMockExam() {
+        const size = Number(document.getElementById("mockSizeSelect").value) || 40;
+        const half = Math.floor(size / 2);
+        const s1Pool = shuffleArray(getAllMc().filter((q) => q.subject === "1차-1과목"));
+        const s2Pool = shuffleArray(getAllMc().filter((q) => q.subject === "1차-2과목"));
+        const picked = s1Pool.slice(0, half).concat(s2Pool.slice(0, size - half));
+
+        mockSession = {
+          questions: picked,
+          answers: {},
+          currentIndex: 0,
+          remainingSec: Math.round(size * 72),
+          finished: false
+        };
+
+        document.getElementById("mockSetupCard").style.display = "none";
+        document.getElementById("mockResultArea").style.display = "none";
+        document.getElementById("mockActiveArea").style.display = "block";
+
+        if (mockTimerHandle) clearInterval(mockTimerHandle);
+        mockTimerHandle = setInterval(() => {
+          if (!mockSession || mockSession.finished) return;
+          mockSession.remainingSec -= 1;
+          updateMockTimerDisplay();
+          if (mockSession.remainingSec <= 0) finishMockExam(true);
+        }, 1000);
+
+        updateMockTimerDisplay();
+        renderMockExam();
+      }
+
+      function updateMockTimerDisplay() {
+        if (!mockSession) return;
+        const sec = Math.max(0, mockSession.remainingSec);
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        document.getElementById("mockTimerDisplay").textContent = m + ":" + s;
+      }
+
+      function renderMockExam() {
+        if (!mockSession) return;
+        const q = mockSession.questions[mockSession.currentIndex];
+        const chosen = mockSession.answers[mockSession.currentIndex];
+
+        const box = document.getElementById("mockQuestionBox");
+        box.innerHTML =
+          '<div class="q-meta">' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+          '<span class="badge badge-neutral">문항 ' + (mockSession.currentIndex + 1) + " / " + mockSession.questions.length + "</span>" +
+          sourceBadgeHtml(q) +
+          '<span class="badge badge-neutral">' + escapeHtml(q.subject) + " · " + escapeHtml(q.unit) + "</span>" +
+          "</div>" +
+          '<span class="' + freqBadgeClass(q.freq) + '">' + escapeHtml(q.freq) + "</span>" +
+          "</div>" +
+          '<p class="q-text">' + escapeHtml(q.question) + "</p>" +
+          '<div class="choices-list">' +
+          q.choices.map((c, idx) =>
+            '<button type="button" class="choice-btn ' + (chosen === idx ? "selected" : "") + '" data-mchoice="' + idx + '">' +
+            '<span class="choice-num">' + (idx + 1) + "</span><span>" + escapeHtml(c) + "</span></button>"
+          ).join("") +
+          "</div>";
+
+        box.querySelectorAll("[data-mchoice]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mockSession.answers[mockSession.currentIndex] = Number(btn.dataset.mchoice);
+            renderMockExam();
+          });
+        });
+
+        const answeredCount = Object.keys(mockSession.answers).length;
+        document.getElementById("mockProgressText").textContent =
+          "마킹 완료: " + answeredCount + " / " + mockSession.questions.length;
+
+        const omr = document.getElementById("mockOmrGrid");
+        omr.innerHTML = mockSession.questions.map((_, idx) => {
+          const isAns = mockSession.answers[idx] !== undefined;
+          const isCur = idx === mockSession.currentIndex;
+          return (
+            '<button type="button" class="omr-cell ' + (isAns ? "answered " : "") + (isCur ? "current" : "") + '" data-oidx="' + idx + '">' +
+            (idx + 1) +
+            "</button>"
+          );
+        }).join("");
+
+        omr.querySelectorAll("[data-oidx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mockSession.currentIndex = Number(btn.dataset.oidx);
+            renderMockExam();
+          });
+        });
+      }
+
+      function finishMockExam(timeUp) {
+        if (!mockSession || mockSession.finished) return;
+        mockSession.finished = true;
+        if (mockTimerHandle) clearInterval(mockTimerHandle);
+
+        let s1Total = 0, s1Correct = 0, s2Total = 0, s2Correct = 0;
+        const wrongItems = [];
+
+        mockSession.questions.forEach((q, idx) => {
+          const sel = mockSession.answers[idx];
+          const ok = sel === q.answer;
+          if (q.subject === "1차-1과목") { s1Total += 1; if (ok) s1Correct += 1; }
+          else { s2Total += 1; if (ok) s2Correct += 1; }
+
+          if (sel !== undefined) {
+            state.mcRecords[q.id] = {
+              selected: sel,
+              isCorrect: ok,
+              reviewed: ok,
+              updatedAt: new Date().toISOString()
+            };
+            recordLearningEvent(q.id, ok, q.unit, "mock_exam");
+          }
+          if (!ok) wrongItems.push({ num: idx + 1, q: q, sel: sel });
+        });
+
+        const s1Score = s1Total > 0 ? Math.round((s1Correct / s1Total) * 100) : 0;
+        const s2Score = s2Total > 0 ? Math.round((s2Correct / s2Total) * 100) : 0;
+        const avgScore = Math.round(((s1Correct + s2Correct) / mockSession.questions.length) * 100);
+        const s1Fail = s1Score < 40;
+        const s2Fail = s2Score < 40;
+        const passed = !s1Fail && !s2Fail && avgScore >= 70;
+
+        state.mockHistory.unshift({
+          at: new Date().toISOString(),
+          size: mockSession.questions.length,
+          s1Score, s2Score, avgScore, passed
+        });
+        state.mockHistory = state.mockHistory.slice(0, 20);
+        saveState();
+
+        document.getElementById("mockActiveArea").style.display = "none";
+        const resArea = document.getElementById("mockResultArea");
+        resArea.style.display = "block";
+        resArea.innerHTML =
+          '<div class="card" style="margin-bottom:16px;">' +
+          '<div class="card-header">' +
+          '<h2 class="card-title">동형 모의고사 채점 결과 ' + (timeUp ? "(시간 종료 자동 제출)" : "") + "</h2>" +
+          '<span class="badge ' + (passed ? "badge-pass" : "badge-fail") + '">' + (passed ? "합격 기준 충족" : "불합격 (과락 또는 평균 미달)") + "</span>" +
+          "</div>" +
+          '<div class="grid-4" style="margin-bottom:12px;">' +
+          '<div class="card"><div class="kpi-label">제1과목 (법령·재난)</div><div class="kpi-val" style="color:' + (s1Fail ? "var(--danger)" : "var(--primary)") + ';">' + s1Score + '점</div><div class="kpi-sub">' + (s1Fail ? "40점 미만 과락" : "과락 면제") + "</div></div>" +
+          '<div class="card"><div class="kpi-label">제2과목 (공학·시설)</div><div class="kpi-val" style="color:' + (s2Fail ? "var(--danger)" : "var(--primary)") + ';">' + s2Score + '점</div><div class="kpi-sub">' + (s2Fail ? "40점 미만 과락" : "과락 면제") + "</div></div>" +
+          '<div class="card"><div class="kpi-label">전 과목 평균</div><div class="kpi-val">' + avgScore + '점</div><div class="kpi-sub">합격 기준 70점 이상</div></div>' +
+          '<div class="card"><div class="kpi-label">오답 문항 수</div><div class="kpi-val" style="color:var(--danger);">' + wrongItems.length + '문항</div><div class="kpi-sub">오답노트 자동 저장 완료</div></div>' +
+          "</div>" +
+          '<button type="button" class="btn btn-primary" id="mockRetryBtn">새 모의고사 다시 응시</button>' +
+          "</div>" +
+          (wrongItems.length > 0
+            ? '<div class="card"><div class="card-header"><h3 class="card-title">오답 해설 리뷰</h3></div>' +
+              wrongItems.map((w) =>
+                '<div style="padding:12px 0; border-bottom:1px solid var(--border);">' +
+                '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">' + sourceBadgeHtml(w.q) + '<span class="badge badge-neutral">' + escapeHtml(w.q.unit) + "</span></div>" +
+                '<div style="font-weight:700;">[' + w.num + "번] " + escapeHtml(w.q.question) + "</div>" +
+                '<div style="font-size:13px; color:var(--danger); margin-top:4px;">내 답안: ' + (w.sel === undefined ? "미마킹" : (w.sel + 1) + "번") + " / 정답: " + (w.q.answer + 1) + "번 (" + escapeHtml(w.q.choices[w.q.answer]) + ")</div>" +
+                '<div style="font-size:13px; color:var(--text-muted); margin-top:4px;">해설: ' + escapeHtml(w.q.explanation) + "</div>" +
+                "</div>"
+              ).join("") + "</div>"
+            : "");
+
+        document.getElementById("mockRetryBtn").addEventListener("click", () => {
+          document.getElementById("mockResultArea").style.display = "none";
+          document.getElementById("mockSetupCard").style.display = "block";
+        });
+      }
+
+      document.getElementById("startMockBtn").addEventListener("click", startMockExam);
+      document.getElementById("mockPrevBtn").addEventListener("click", () => {
+        if (mockSession && mockSession.currentIndex > 0) { mockSession.currentIndex -= 1; renderMockExam(); }
+      });
+      document.getElementById("mockNextBtn").addEventListener("click", () => {
+        if (mockSession && mockSession.currentIndex < mockSession.questions.length - 1) { mockSession.currentIndex += 1; renderMockExam(); }
+      });
+      document.getElementById("submitMockBtn").addEventListener("click", () => {
+        if (!mockSession) return;
+        const unanswered = mockSession.questions.length - Object.keys(mockSession.answers).length;
+        openModal(
+          "모의고사 최종 제출",
+          unanswered > 0
+            ? "아직 마킹하지 않은 문항이 " + unanswered + "개 있습니다. 지금 제출하고 채점하시겠습니까?"
+            : "모든 문항 마킹이 완료되었습니다. 제출하고 채점하시겠습니까?",
+          () => finishMockExam(false)
+        );
+      });
+      document.getElementById("abortMockBtn").addEventListener("click", () => {
+        openModal("모의고사 중단", "진행 중인 모의고사를 중단하고 설정 화면으로 돌아가시겠습니까?", () => {
+          if (mockTimerHandle) clearInterval(mockTimerHandle);
+          mockSession = null;
+          document.getElementById("mockActiveArea").style.display = "none";
+          document.getElementById("mockSetupCard").style.display = "block";
+        });
+      });
+
+      // ======================== MODULE B: OX QUIZ ========================
+      let oxDeck = [];
+      let oxIndex = 0;
+      let oxLastAnswer = null;
+
+      function populateOxUnitOptions() {
+        const book = document.getElementById("oxBookFilter").value;
+        const sel = document.getElementById("oxUnitFilter");
+        const prev = sel.value;
+        const units = Array.from(new Set(
+          getAllOx().filter((q) => book === "ALL" || q.bookLabel === book).map((q) => q.unit)
+        ));
+        sel.innerHTML = '<option value="ALL">전체 단원</option>' +
+          units.map((u) => '<option value="' + escapeHtml(u) + '">' + escapeHtml(u) + "</option>").join("");
+        if (units.includes(prev)) sel.value = prev;
+      }
+
+      function rebuildOxDeck(shouldShuffle) {
+        const book = document.getElementById("oxBookFilter").value;
+        const unit = document.getElementById("oxUnitFilter").value;
+        const mode = document.getElementById("oxModeFilter").value;
+        let list = getAllOx().filter((q) => {
+          if (book !== "ALL" && q.bookLabel !== book) return false;
+          if (unit !== "ALL" && q.unit !== unit) return false;
+          if (mode === "WRONG_ONLY" && !(state.oxWrongIds || []).includes(q.id)) return false;
+          if (mode === "HOT_ONLY" && q.freq !== "최빈출") return false;
+          return true;
+        });
+        if (mode === "WEAK_FOCUS") {
+          list = list.slice().sort((a, b) => computeWeakPriority(b, state.oxRecords[b.id]) - computeWeakPriority(a, state.oxRecords[a.id]));
+        } else if (shouldShuffle) {
+          list = shuffleArray(list);
+        }
+        oxDeck = list;
+        oxIndex = 0;
+        oxLastAnswer = null;
+      }
+
+      function renderOxCard() {
+        document.getElementById("oxStreak").textContent = String(state.oxStreak || 0);
+        document.getElementById("oxWrongQueueCount").textContent = String((state.oxWrongIds || []).length);
+
+        const box = document.getElementById("oxCardBox");
+        if (oxDeck.length === 0) {
+          box.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted);">현재 조건에 해당하는 OX 카드가 없습니다.</div>';
+          return;
+        }
+        if (oxIndex >= oxDeck.length) oxIndex = 0;
+        const card = oxDeck[oxIndex];
+
+        let feedbackHtml = "";
+        if (oxLastAnswer !== null) {
+          const ok = oxLastAnswer === card.answer;
+          feedbackHtml =
+            '<div class="explain-box" style="border-left-color:' + (ok ? "var(--success)" : "var(--danger)") + ';">' +
+            '<div style="font-weight:700; color:' + (ok ? "var(--success)" : "var(--danger)") + '; margin-bottom:4px;">' +
+            (ok ? "정답! (" + (card.answer ? "O" : "X") + ")" : "오답! 정답은 " + (card.answer ? "O" : "X") + "입니다. (틀린 카드 반복 큐에 등록)") +
+            "</div>" +
+            "<div>" + escapeHtml(card.explanation) + "</div>" +
+            '<div style="margin-top:10px;"><button type="button" class="btn btn-primary" id="oxNextBtn">다음 카드 (Enter / →)</button></div>' +
+            "</div>";
+        }
+
+        box.innerHTML =
+          '<div class="q-meta">' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+          '<span class="badge badge-neutral">' + (oxIndex + 1) + " / " + oxDeck.length + "</span>" +
+          sourceBadgeHtml(card) +
+          '<span class="badge badge-neutral">' + escapeHtml(card.unit) + "</span>" +
+          '<span class="' + freqBadgeClass(card.freq) + '">' + escapeHtml(card.freq) + "</span>" +
+          "</div>" +
+          '<span style="font-size:12px; color:var(--text-soft);">단축키: O(1) / X(2) · 다음(→)</span>' +
+          "</div>" +
+          '<div class="ox-statement">' + escapeHtml(card.statement) + "</div>" +
+          '<div class="ox-actions">' +
+          '<button type="button" class="ox-btn ox-btn-o" id="oxBtnO" ' + (oxLastAnswer !== null ? "disabled" : "") + ">O (맞다)</button>" +
+          '<button type="button" class="ox-btn ox-btn-x" id="oxBtnX" ' + (oxLastAnswer !== null ? "disabled" : "") + ">X (틀리다)</button>" +
+          "</div>" +
+          feedbackHtml;
+
+        document.getElementById("oxBtnO").addEventListener("click", () => submitOxAnswer(true));
+        document.getElementById("oxBtnX").addEventListener("click", () => submitOxAnswer(false));
+        const nextBtn = document.getElementById("oxNextBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            oxIndex = (oxIndex + 1) % oxDeck.length;
+            oxLastAnswer = null;
+            renderOxCard();
+          });
+        }
+      }
+
+      function submitOxAnswer(val) {
+        if (!oxDeck.length || oxLastAnswer !== null) return;
+        const card = oxDeck[oxIndex];
+        oxLastAnswer = val;
+        const ok = val === card.answer;
+        state.oxRecords[card.id] = { isCorrect: ok, updatedAt: new Date().toISOString() };
+        recordLearningEvent(card.id, ok, card.unit, "ox");
+        if (ok) {
+          state.oxStreak = (state.oxStreak || 0) + 1;
+          state.oxWrongIds = (state.oxWrongIds || []).filter((id) => id !== card.id);
+        } else {
+          state.oxStreak = 0;
+          if (!(state.oxWrongIds || []).includes(card.id)) state.oxWrongIds.push(card.id);
+        }
+        saveState();
+        renderOxCard();
+      }
+
+      document.getElementById("oxBookFilter").addEventListener("change", () => { populateOxUnitOptions(); rebuildOxDeck(false); renderOxCard(); });
+      document.getElementById("oxUnitFilter").addEventListener("change", () => { rebuildOxDeck(false); renderOxCard(); });
+      document.getElementById("oxModeFilter").addEventListener("change", () => { rebuildOxDeck(false); renderOxCard(); });
+      document.getElementById("oxShuffleBtn").addEventListener("click", () => { rebuildOxDeck(true); renderOxCard(); showToast("OX 카드를 섞었습니다."); });
+
+      // ======================== MODULE C: 4 CALCULATORS ========================
+      let currentCalcType = "pump";
+      let currentCalcProblem = null;
+
+      function randPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      function generateCalcProblem(type) {
+        currentCalcType = type;
+        document.querySelectorAll(".calc-tab-btn").forEach((b) => {
+          b.classList.toggle("btn-primary", b.dataset.calc === type);
+        });
+
+        if (type === "pump") {
+          const Q = randPick([0.39, 0.52, 0.65, 0.80, 1.20, 1.60, 2.40]);
+          const H = randPick([45, 60, 75, 90, 110, 130, 150]);
+          const K = 1.1;
+          const eta = randPick([0.60, 0.65, 0.70, 0.75]);
+          const ans = (0.163 * Q * H * K) / eta;
+          currentCalcProblem = {
+            title: "① 소화펌프 전동기 소요동력 (P) 계산",
+            formula: "P = (0.163 × Q × H × K) / η  [kW]",
+            desc: "정격토출량 Q = " + Q + " m³/min, 전양정 H = " + H + " m, 전달계수 K = " + K + ", 펌프효율 η = " + eta + " 일 때 전동기 소요동력 P(kW)를 구하시오.",
+            unit: "kW",
+            answer: Number(ans.toFixed(2)),
+            steps: [
+              "공식 대입: P = (0.163 × " + Q + " × " + H + " × " + K + ") / " + eta,
+              "분자 계산: 0.163 × " + Q + " × " + H + " × " + K + " = " + (0.163 * Q * H * K).toFixed(4),
+              "효율 나눗셈: " + (0.163 * Q * H * K).toFixed(4) + " / " + eta + " = " + ans.toFixed(2) + " kW"
+            ]
+          };
+        } else if (type === "hydrant") {
+          const tier = randPick([
+            { label: "25층 (29층 이하 · 20분 기준)", mins: 20, perUnit: 2.6 },
+            { label: "38층 (30~49층 · 40분 기준)", mins: 40, perUnit: 5.2 },
+            { label: "55층 초고층 (50층 이상 · 60분 기준)", mins: 60, perUnit: 7.8 }
+          ]);
+          const installed = randPick([3, 4, 5, 6, 8]);
+          const N = Math.min(installed, 5);
+          const ans = N * tier.perUnit;
+          currentCalcProblem = {
+            title: "② 옥내소화전 고층 건축물 수원 저수량 (V) 계산",
+            formula: "V = N(최대 5개) × 130 L/min × 방수시간(20/40/60분) = N × (2.6 / 5.2 / 7.8) [m³]",
+            desc: "지상 " + tier.label + " 건축물의 가장 많은 층에 옥내소화전이 " + installed + "개 설치되어 있다. 법정 최소 수원 저수량 V(m³)를 구하시오.",
+            unit: "m³",
+            answer: Number(ans.toFixed(2)),
+            steps: [
+              "적용 개수 N: 설치개수 " + installed + "개 중 최대 5개 한도 적용 → N = " + N + "개",
+              "층수 기준 방수시간: " + tier.mins + "분 적용 (개당 0.13 m³/min × " + tier.mins + "분 = " + tier.perUnit + " m³)",
+              "최종 저수량: V = " + N + " × " + tier.perUnit + " = " + ans.toFixed(2) + " m³"
+            ]
+          };
+        } else if (type === "sprinkler") {
+          const tier = randPick([
+            { label: "22층 (29층 이하 · 20분 기준)", mins: 20, perHead: 1.6 },
+            { label: "42층 (30~49층 · 40분 기준)", mins: 40, perHead: 3.2 },
+            { label: "60층 초고층 (50층 이상 · 60분 기준)", mins: 60, perHead: 4.8 }
+          ]);
+          const N = randPick([10, 20, 30]);
+          const ans = N * tier.perHead;
+          currentCalcProblem = {
+            title: "③ 스프링클러 고층 건축물 수원 저수량 (V) 계산",
+            formula: "V = N(기준개수) × 80 L/min × 방수시간(20/40/60분) = N × (1.6 / 3.2 / 4.8) [m³]",
+            desc: "지상 " + tier.label + " 건축물에서 폐쇄형 스프링클러 헤드 기준개수 N = " + N + "개일 때 법정 최소 수원 저수량 V(m³)를 구하시오.",
+            unit: "m³",
+            answer: Number(ans.toFixed(2)),
+            steps: [
+              "층수 기준 방수시간: " + tier.mins + "분 적용 (헤드당 0.08 m³/min × " + tier.mins + "분 = " + tier.perHead + " m³)",
+              "기준개수 N = " + N + "개 대입",
+              "최종 저수량: V = " + N + " × " + tier.perHead + " = " + ans.toFixed(2) + " m³"
+            ]
+          };
+        } else {
+          const QLpm = randPick([260, 390, 520, 650, 800, 1200, 1600]);
+          const Dmm = randPick([65, 80, 100, 125, 150]);
+          const Qm3s = QLpm / 1000 / 60;
+          const Dm = Dmm / 1000;
+          const ans = (4 * Qm3s) / (Math.PI * Dm * Dm);
+          currentCalcProblem = {
+            title: "④ 소화배관 평균 유속 (v) 계산",
+            formula: "v = 4Q / (π × D²)  [m/s]  (Q: m³/s, D: m)",
+            desc: "내경 D = " + Dmm + " mm 배관에 소화용수 유량 Q = " + QLpm + " L/min이 흐를 때 배관 내 평균 유속 v(m/s)를 구하시오.",
+            unit: "m/s",
+            answer: Number(ans.toFixed(2)),
+            steps: [
+              "유량 단위 환산: Q = " + QLpm + " L/min = " + (QLpm / 1000).toFixed(3) + " m³/min ÷ 60 = " + Qm3s.toFixed(5) + " m³/s",
+              "관경 단위 환산: D = " + Dmm + " mm = " + Dm.toFixed(3) + " m",
+              "유속 계산: v = (4 × " + Qm3s.toFixed(5) + ") / (3.14159 × " + Dm.toFixed(3) + "²) = " + ans.toFixed(2) + " m/s"
+            ]
+          };
+        }
+
+        document.getElementById("calcTitle").textContent = currentCalcProblem.title;
+        document.getElementById("calcFormulaText").textContent = currentCalcProblem.formula;
+        document.getElementById("calcProblemDesc").textContent = currentCalcProblem.desc;
+        document.getElementById("calcUnitLabel").textContent = currentCalcProblem.unit;
+        document.getElementById("calcUserAnswer").value = "";
+        document.getElementById("calcFeedback").innerHTML = "";
+      }
+
+      document.querySelectorAll(".calc-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => generateCalcProblem(btn.dataset.calc));
+      });
+      document.getElementById("calcNewProblemBtn").addEventListener("click", () => generateCalcProblem(currentCalcType));
+
+      document.getElementById("calcCheckBtn").addEventListener("click", () => {
+        if (!currentCalcProblem) return;
+        const raw = document.getElementById("calcUserAnswer").value.trim();
+        const fb = document.getElementById("calcFeedback");
+        if (!raw || isNaN(Number(raw))) {
+          fb.innerHTML = '<div class="explain-box" style="border-left-color:var(--warn);">숫자를 입력한 뒤 채점 버튼을 눌러주세요.</div>';
+          return;
+        }
+        const userVal = Number(raw);
+        const tol = Math.max(0.05, Math.abs(currentCalcProblem.answer) * 0.02);
+        const ok = Math.abs(userVal - currentCalcProblem.answer) <= tol;
+        fb.innerHTML =
+          '<div class="explain-box" style="border-left-color:' + (ok ? "var(--success)" : "var(--danger)") + ';">' +
+          '<div style="font-weight:700; color:' + (ok ? "var(--success)" : "var(--danger)") + ';">' +
+          (ok
+            ? "정답입니다! (정답: " + currentCalcProblem.answer + " " + currentCalcProblem.unit + ")"
+            : "오답입니다. 입력값 " + userVal + " / 정답 " + currentCalcProblem.answer + " " + currentCalcProblem.unit + " (±2% 오차 허용)") +
+          "</div>" +
+          '<ol class="step-list">' + currentCalcProblem.steps.map((s) => "<li>" + escapeHtml(s) + "</li>").join("") + "</ol>" +
+          "</div>";
+      });
+
+      document.getElementById("calcRevealBtn").addEventListener("click", () => {
+        if (!currentCalcProblem) return;
+        document.getElementById("calcFeedback").innerHTML =
+          '<div class="explain-box">' +
+          '<div style="font-weight:700;">단계별 풀이 (정답: ' + currentCalcProblem.answer + " " + currentCalcProblem.unit + ")</div>" +
+          '<ol class="step-list">' + currentCalcProblem.steps.map((s) => "<li>" + escapeHtml(s) + "</li>").join("") + "</ol>" +
+          "</div>";
+      });
+
+      // ======================== MODULE C: ESSAY RECALL ========================
+      let s2Index = 0;
+      let s2Revealed = false;
+
+      function setModuleCSub(sub) {
+        document.getElementById("subCalcBtn").classList.toggle("active", sub === "calc");
+        document.getElementById("subEssayBtn").classList.toggle("active", sub === "essay");
+        document.getElementById("moduleC-calc").style.display = sub === "calc" ? "block" : "none";
+        document.getElementById("moduleC-essay").style.display = sub === "essay" ? "block" : "none";
+        if (sub === "essay") renderS2Question();
+      }
+      document.getElementById("subCalcBtn").addEventListener("click", () => setModuleCSub("calc"));
+      document.getElementById("subEssayBtn").addEventListener("click", () => setModuleCSub("essay"));
+
+      function getFilteredS2List() {
+        const book = document.getElementById("s2BookFilter").value;
+        const subj = document.getElementById("s2SubjectFilter").value;
+        const freq = document.getElementById("s2FreqFilter").value;
+        return getAllS2().filter((q) => {
+          if (book !== "ALL" && q.bookLabel !== book) return false;
+          if (subj !== "ALL" && q.subject !== subj) return false;
+          if (freq !== "ALL" && q.freq !== freq) return false;
+          return true;
+        });
+      }
+
+      function renderS2Question() {
+        const list = getFilteredS2List();
+        const box = document.getElementById("s2CardBox");
+        if (!list.length) {
+          document.getElementById("s2Counter").textContent = "0 / 0";
+          box.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-muted);">조건에 맞는 2차 서술 문항이 없습니다.</div>';
+          return;
+        }
+        if (s2Index >= list.length) s2Index = list.length - 1;
+        if (s2Index < 0) s2Index = 0;
+        const q = list[s2Index];
+        document.getElementById("s2Counter").textContent = (s2Index + 1) + " / " + list.length;
+
+        const savedDraft = (state.s2Drafts && state.s2Drafts[q.id]) || "";
+        const savedScore = state.s2Scores && state.s2Scores[q.id] !== undefined ? state.s2Scores[q.id] : "";
+
+        box.innerHTML =
+          '<div class="q-meta">' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+          '<span class="badge badge-neutral">' + escapeHtml(q.id) + "</span>" +
+          sourceBadgeHtml(q) +
+          '<span class="badge badge-neutral">' + escapeHtml(q.subject) + " · " + escapeHtml(q.unit) + "</span>" +
+          '<span class="' + freqBadgeClass(q.freq) + '">' + escapeHtml(q.freq) + "</span>" +
+          "</div>" +
+          '<span class="badge ' + (savedScore !== "" ? "badge-pass" : "badge-neutral") + '">' +
+          (savedScore !== "" ? "최근 자가채점: " + savedScore + " / 10점" : "미채점") +
+          "</span>" +
+          "</div>" +
+          '<p class="q-text">' + escapeHtml(q.question) + "</p>" +
+          '<label for="s2DraftInput" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">백지 답안 작성 (핵심 법정 수치·키워드 중심으로 직접 서술):</label>' +
+          '<textarea id="s2DraftInput" placeholder="여기에 답안을 직접 작성한 뒤, 아래 모범답안·키워드 체크리스트로 자가채점하세요.">' + escapeHtml(savedDraft) + "</textarea>" +
+          '<div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">' +
+          '<button type="button" class="btn btn-primary" id="s2ToggleModelBtn">' + (s2Revealed ? "모범답안·키워드 접기" : "모범답안 &amp; 채점 키워드 공개") + "</button>" +
+          '<button type="button" class="btn" id="s2SaveDraftBtn">답안 임시저장</button>' +
+          "</div>" +
+          (s2Revealed
+            ? '<div class="explain-box" style="margin-top:14px;">' +
+              '<div style="font-weight:700; margin-bottom:6px;">핵심 채점 키워드 체크리스트 (포함된 키워드를 체크하세요):</div>' +
+              '<div class="keyword-list">' +
+              q.keywords.map((kw, i) =>
+                '<label class="keyword-chip"><input type="checkbox" class="kw-check" value="' + i + '" /> ' + escapeHtml(kw) + "</label>"
+              ).join("") +
+              "</div>" +
+              '<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);"><strong>모범답안:</strong> ' + escapeHtml(q.modelAnswer) + "</div>" +
+              '<div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">' +
+              '<label for="s2ScoreInput" style="font-size:13px; font-weight:700;">자가채점 (0~10점):</label>' +
+              '<input type="number" id="s2ScoreInput" min="0" max="10" value="' + (savedScore !== "" ? savedScore : 0) + '" style="width:80px;" />' +
+              '<button type="button" class="btn btn-success btn-sm" id="s2SaveScoreBtn">점수 저장</button>' +
+              "</div>" +
+              "</div>"
+            : "");
+
+        const draftEl = document.getElementById("s2DraftInput");
+        document.getElementById("s2SaveDraftBtn").addEventListener("click", () => {
+          state.s2Drafts[q.id] = draftEl.value;
+          saveState();
+          showToast("답안이 임시저장되었습니다.");
+        });
+        document.getElementById("s2ToggleModelBtn").addEventListener("click", () => {
+          state.s2Drafts[q.id] = draftEl.value;
+          saveState();
+          s2Revealed = !s2Revealed;
+          renderS2Question();
+        });
+
+        if (s2Revealed) {
+          const checks = box.querySelectorAll(".kw-check");
+          const scoreInput = document.getElementById("s2ScoreInput");
+          checks.forEach((chk) => {
+            chk.addEventListener("change", () => {
+              const checkedCount = Array.from(checks).filter((c) => c.checked).length;
+              scoreInput.value = String(Math.round((checkedCount / Math.max(1, checks.length)) * 10));
+            });
+          });
+          document.getElementById("s2SaveScoreBtn").addEventListener("click", () => {
+            const sc = Math.max(0, Math.min(10, Number(scoreInput.value) || 0));
+            state.s2Scores[q.id] = sc;
+            state.s2Drafts[q.id] = draftEl.value;
+            recordLearningEvent(q.id, sc >= 7, q.unit, "s2_score:" + sc);
+            saveState();
+            renderS2Question();
+            showToast(q.id + " 자가채점 " + sc + "점이 저장되었습니다.");
+          });
+        }
+      }
+
+      document.getElementById("s2BookFilter").addEventListener("change", () => { s2Index = 0; s2Revealed = false; renderS2Question(); });
+      document.getElementById("s2SubjectFilter").addEventListener("change", () => { s2Index = 0; s2Revealed = false; renderS2Question(); });
+      document.getElementById("s2FreqFilter").addEventListener("change", () => { s2Index = 0; s2Revealed = false; renderS2Question(); });
+      document.getElementById("s2PrevBtn").addEventListener("click", () => { if (s2Index > 0) { s2Index -= 1; s2Revealed = false; renderS2Question(); } });
+      document.getElementById("s2NextBtn").addEventListener("click", () => {
+        const list = getFilteredS2List();
+        if (s2Index < list.length - 1) { s2Index += 1; s2Revealed = false; renderS2Question(); }
+      });
+
+      // ======================== MODULE D: ANALYTICS & NOTES ========================
+      let noteFilterMode = "WRONG";
+
+      function renderModuleD() {
+        renderUnitSvgChart();
+        renderWrongNotes();
+      }
+
+      function renderUnitSvgChart() {
+        const stats = getUnitStats();
+        const container = document.getElementById("unitChartContainer");
+        const rowH = 38;
+        const svgH = Math.max(120, stats.length * rowH + 24);
+        let rowsSvg = "";
+        stats.forEach((u, i) => {
+          const y = 14 + i * rowH;
+          const pct = u.attempted > 0 ? Math.round((u.correct / u.attempted) * 100) : 0;
+          const fill = u.attempted === 0 ? "#cbd5e1" : pct < 40 ? "#b91c1c" : pct < 70 ? "#d97706" : "#15803d";
+          const barW = Math.round((pct / 100) * 260);
+          rowsSvg +=
+            '<g transform="translate(0,' + y + ')">' +
+            '<text x="0" y="15" font-size="12" font-weight="600" fill="#102a43">' + escapeHtml(u.unit) + "</text>" +
+            '<rect x="170" y="4" width="260" height="14" rx="4" fill="#e2e8f0" />' +
+            '<rect x="170" y="4" width="' + barW + '" height="14" rx="4" fill="' + fill + '" />' +
+            '<text x="440" y="15" font-size="12" font-weight="700" fill="' + (u.attempted === 0 ? "#627d98" : fill) + '">' +
+            (u.attempted === 0 ? "미응시 (0/" + u.total + ")" : pct + "% (" + u.correct + "/" + u.attempted + ")") +
+            "</text>" +
+            "</g>";
+        });
+
+        container.innerHTML =
+          '<svg viewBox="0 0 540 ' + svgH + '" width="100%" role="img" aria-label="단원별 정답률 막대 차트">' +
+          '<line x1="274" y1="6" x2="274" y2="' + (svgH - 8) + '" stroke="#b91c1c" stroke-dasharray="3,3" stroke-width="1" />' +
+          '<line x1="352" y1="6" x2="352" y2="' + (svgH - 8) + '" stroke="#15803d" stroke-dasharray="3,3" stroke-width="1" />' +
+          rowsSvg +
+          "</svg>" +
+          '<div style="font-size:11px; color:var(--text-soft); margin-top:4px;">점선 기준: 좌측 빨강 40%(과락 경계) · 우측 초록 70%(합격 평균선)</div>';
+      }
+
+      function renderWrongNotes() {
+        const container = document.getElementById("wrongNotesContainer");
+        const allMc = getAllMc();
+        const items = allMc.filter((q) => {
+          if (noteFilterMode === "WRONG") {
+            const rec = state.mcRecords[q.id];
+            return rec && !rec.isCorrect && !rec.reviewed;
+          }
+          return !!state.mcBookmarks[q.id];
+        });
+
+        if (!items.length) {
+          container.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-muted);">' +
+            (noteFilterMode === "WRONG" ? "미복습 오답 문항이 없습니다." : "북마크된 문항이 없습니다.") +
+            "</div>";
+          return;
+        }
+
+        container.innerHTML = items.map((q) =>
+          '<div style="padding:12px 0; border-bottom:1px solid var(--border);">' +
+          '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">' +
+          '<div><span class="badge badge-neutral">' + escapeHtml(q.id) + "</span> " + sourceBadgeHtml(q) + " <span class='badge badge-neutral'>" + escapeHtml(q.unit) + "</span> <span class='" + freqBadgeClass(q.freq) + "'>" + escapeHtml(q.freq) + "</span></div>" +
+          (noteFilterMode === "WRONG"
+            ? '<button type="button" class="btn btn-sm btn-success mark-reviewed-btn" data-qid="' + escapeHtml(q.id) + '">복습 완료 처리</button>'
+            : '<button type="button" class="btn btn-sm unbookmark-btn" data-qid="' + escapeHtml(q.id) + '">북마크 해제</button>') +
+          "</div>" +
+          '<div style="font-weight:700; margin-top:6px;">' + escapeHtml(q.question) + "</div>" +
+          '<div style="font-size:13px; color:var(--success); margin-top:4px;">정답: ' + (q.answer + 1) + "번 — " + escapeHtml(q.choices[q.answer]) + "</div>" +
+          '<div style="font-size:13px; color:var(--text-muted); margin-top:4px;">해설: ' + escapeHtml(q.explanation) + "</div>" +
+          "</div>"
+        ).join("");
+
+        container.querySelectorAll(".mark-reviewed-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.qid;
+            if (state.mcRecords[qid]) state.mcRecords[qid].reviewed = true;
+            saveState();
+            renderModuleD();
+            showToast(qid + " 복습 완료 처리되었습니다.");
+          });
+        });
+        container.querySelectorAll(".unbookmark-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            delete state.mcBookmarks[btn.dataset.qid];
+            saveState();
+            renderModuleD();
+            showToast("북마크를 해제했습니다.");
+          });
+        });
+      }
+
+      document.getElementById("noteFilterWrongBtn").addEventListener("click", () => {
+        noteFilterMode = "WRONG";
+        document.getElementById("noteFilterWrongBtn").classList.add("btn-primary");
+        document.getElementById("noteFilterBookmarkBtn").classList.remove("btn-primary");
+        renderWrongNotes();
+      });
+      document.getElementById("noteFilterBookmarkBtn").addEventListener("click", () => {
+        noteFilterMode = "BOOKMARK";
+        document.getElementById("noteFilterBookmarkBtn").classList.add("btn-primary");
+        document.getElementById("noteFilterWrongBtn").classList.remove("btn-primary");
+        renderWrongNotes();
+      });
+
+      // ======================== EXPORT LEARNING LOG (Continuous Learning Loop) ========================
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportLearningLogJson() {
+        const now = new Date();
+        const ymd = String(now.getFullYear()) + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+        const events = Array.isArray(state.learningEvents) ? state.learningEvents.slice() : [];
+        const payload = {
+          schema: "FIRE_LEARNING_LOG_v1",
+          exported_at: now.toISOString(),
+          event_count: events.length,
+          events: events
+        };
+        downloadFile("learning_log_" + ymd + ".json", JSON.stringify(payload, null, 2), "application/json");
+        showToast("학습 기록(learning_log_" + ymd + ".json · " + events.length + "건)을 내보냈습니다.");
+      }
+
+      document.getElementById("headerExportLogBtn").addEventListener("click", exportLearningLogJson);
+      document.getElementById("exportLearningLogBtn").addEventListener("click", exportLearningLogJson);
+
+      document.getElementById("dlSampleJsonBtn").addEventListener("click", () => {
+        const sample = {
+          mc: [
+            {
+              id: "USR-MC-01",
+              bookLabel: "제1권",
+              sourceRef: "제1권 p.10",
+              subject: "1차-1과목",
+              unit: "화재예방법",
+              freq: "최빈출",
+              question: "[샘플] 소방안전관리자 선임 신고 기한은 선임일로부터 며칠 이내인가?",
+              choices: ["7일 이내", "14일 이내", "30일 이내", "60일 이내"],
+              answer: 1,
+              explanation: "선임일로부터 14일 이내에 관할 소방본부장 또는 소방서장에게 신고합니다."
+            }
+          ]
+        };
+        downloadFile("fire_safety_sample_import.json", JSON.stringify(sample, null, 2), "application/json");
+        showToast("샘플 JSON 양식을 다운로드했습니다.");
+      });
+
+      document.getElementById("dlSampleCsvBtn").addEventListener("click", () => {
+        const csv =
+          "id,subject,unit,freq,question,choice1,choice2,choice3,choice4,answer,explanation\n" +
+          "USR-CSV-01,1차-2과목,소화설비,최빈출,옥내소화전 방수량 기준은?,80L/min,100L/min,130L/min,200L/min,3,옥내소화전은 130L/min 이상입니다.\n";
+        downloadFile("fire_safety_sample_import.csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
+        showToast("샘플 CSV 양식을 다운로드했습니다.");
+      });
+
+      document.getElementById("exportBackupBtn").addEventListener("click", () => {
+        downloadFile("special_fire_safety_v2_1_backup.json", JSON.stringify(state, null, 2), "application/json");
+        showToast("전체 상태 백업 JSON을 내보냈습니다.");
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || "");
+          const msgEl = document.getElementById("importResultMsg");
+          try {
+            let added = 0;
+            if (file.name.toLowerCase().endsWith(".json")) {
+              const obj = JSON.parse(text);
+              if (obj.mcRecords && obj.examDate) {
+                state = Object.assign(defaultState(), obj);
+                saveState();
+                populateStudyUnitOptions();
+                populateOxUnitOptions();
+                renderDashboard();
+                renderModuleD();
+                msgEl.textContent = "전체 학습 백업 파일을 복원했습니다.";
+                showToast("전체 학습 백업을 복원했습니다.");
+                return;
+              }
+              const arr = Array.isArray(obj) ? obj : (obj.mc || []);
+              arr.forEach((item, idx) => {
+                if (item && item.question && Array.isArray(item.choices) && item.choices.length === 4) {
+                  state.customMc.push({
+                    id: item.id || ("USR-" + Date.now() + "-" + idx),
+                    bookLabel: item.bookLabel || "제1권",
+                    sourceRef: item.sourceRef || "사용자 추가",
+                    subject: item.subject || "1차-1과목",
+                    unit: item.unit || "사용자 복원자료",
+                    freq: item.freq || "필수",
+                    question: String(item.question),
+                    choices: item.choices.map(String),
+                    answer: Number(item.answer) || 0,
+                    explanation: String(item.explanation || "사용자 추가 문항입니다.")
+                  });
+                  added += 1;
+                }
+              });
+            } else {
+              const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
+              for (let i = 1; i < lines.length; i++) {
+                const cols = lines[i].split(",");
+                if (cols.length >= 11) {
+                  state.customMc.push({
+                    id: cols[0].trim() || ("USR-CSV-" + i),
+                    bookLabel: "제1권",
+                    sourceRef: "사용자 CSV",
+                    subject: cols[1].trim() || "1차-1과목",
+                    unit: cols[2].trim() || "사용자 복원자료",
+                    freq: cols[3].trim() || "필수",
+                    question: cols[4].trim(),
+                    choices: [cols[5].trim(), cols[6].trim(), cols[7].trim(), cols[8].trim()],
+                    answer: Math.max(0, Math.min(3, (Number(cols[9].trim()) || 1) - 1)),
+                    explanation: cols.slice(10).join(",").trim()
+                  });
+                  added += 1;
+                }
+              }
+            }
+            saveState();
+            populateStudyUnitOptions();
+            renderDashboard();
+            renderModuleD();
+            msgEl.textContent = "가져오기 완료: " + added + "개 문항이 추가되었습니다.";
+            showToast(added + "개 문항을 불러왔습니다.");
+          } catch (_err) {
+            msgEl.textContent = "파일 형식을 해석할 수 없습니다. 샘플 JSON/CSV 형식을 확인해 주세요.";
+            showToast("파일 가져오기 실패: 형식을 확인하세요.");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("openResetModalBtn").addEventListener("click", () => {
+        openModal(
+          "학습 기록 초기화 확인",
+          "풀이 이력, 오답노트, 북마크, OX 기록, 2차 자가채점 점수 및 사용자 추가 문항이 모두 초기화됩니다. 계속하시겠습니까?",
+          () => {
+            state = defaultState();
+            saveState();
+            populateStudyUnitOptions();
+            populateOxUnitOptions();
+            rebuildOxDeck(false);
+            renderDashboard();
+            renderModuleD();
+            showToast("모든 학습 기록이 초기화되었습니다.");
+          }
+        );
+      });
+
+      // ======================== KEYBOARD SHORTCUTS ========================
+      document.addEventListener("keydown", (e) => {
+        if (modalBackdrop.classList.contains("open")) return;
+        const tag = (e.target && e.target.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (activeTabId === "tab-module-a") {
+          if (moduleASub === "study") {
+            if (["1", "2", "3", "4"].includes(e.key)) {
+              const btn = document.querySelector('#studyQuestionArea .choice-btn[data-choice="' + (Number(e.key) - 1) + '"]');
+              if (btn) btn.click();
+            } else if (e.key === "ArrowLeft") {
+              document.getElementById("studyPrevBtn").click();
+            } else if (e.key === "ArrowRight") {
+              document.getElementById("studyNextBtn").click();
+            }
+          } else if (moduleASub === "mock" && mockSession && !mockSession.finished) {
+            if (["1", "2", "3", "4"].includes(e.key)) {
+              mockSession.answers[mockSession.currentIndex] = Number(e.key) - 1;
+              renderMockExam();
+            } else if (e.key === "ArrowLeft") {
+              document.getElementById("mockPrevBtn").click();
+            } else if (e.key === "ArrowRight") {
+              document.getElementById("mockNextBtn").click();
+            }
+          }
+        } else if (activeTabId === "tab-module-b") {
+          const key = e.key.toLowerCase();
+          if (oxLastAnswer === null) {
+            if (key === "o" || key === "1") submitOxAnswer(true);
+            else if (key === "x" || key === "2") submitOxAnswer(false);
+          } else if (e.key === "Enter" || e.key === "ArrowRight") {
+            const nextBtn = document.getElementById("oxNextBtn");
+            if (nextBtn) nextBtn.click();
+          }
+        }
+      });
+
+      // ======================== BOOT (ASYNC JSON + PWA) ========================
+      function hydrateBank(payload) {
+        BASE_MC = Array.isArray(payload.mc) ? payload.mc : [];
+        BASE_S2 = Array.isArray(payload.s2) ? payload.s2 : [];
+        BASE_OX = Array.isArray(payload.ox) ? payload.ox : [];
+        const bEl = document.getElementById("bannerTotalCounts");
+        if (bEl) {
+          const tot = BASE_MC.length + BASE_S2.length + BASE_OX.length;
+          bEl.textContent = "1차 객관식 " + BASE_MC.length + "문항 + 2차 서술·실무 " + BASE_S2.length + "문항 + 핵심 OX " + BASE_OX.length + "문항 = 총 " + tot + "문항";
+        }
+        populateStudyUnitOptions();
+        populateOxUnitOptions();
+        rebuildOxDeck(false);
+        renderDashboard();
+      }
+
+      const localQbankInput = document.getElementById("localQbankFileInput");
+      if (localQbankInput) {
+        localQbankInput.addEventListener("change", (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const fr = new FileReader();
+          fr.onload = () => {
+            try {
+              hydrateBank(JSON.parse(String(fr.result || "{}")));
+              document.getElementById("qbankLoadBanner").style.display = "none";
+              showToast("로컬 문제은행 JSON을 불러왔습니다.");
+            } catch (_e) {
+              showToast("JSON 형식을 확인할 수 없습니다.");
+            }
+          };
+          fr.readAsText(f, "utf-8");
+        });
+      }
+
+      generateCalcProblem("pump");
+      renderDashboard();
+
+      if (window.__FIRE_QBANK_V2_1__ && Array.isArray(window.__FIRE_QBANK_V2_1__.mc)) {
+        hydrateBank(window.__FIRE_QBANK_V2_1__);
+        const banner = document.getElementById("qbankLoadBanner");
+        if (banner) banner.style.display = "none";
+      } else {
+        fetch("./data/qbank_v2_1.json")
+          .then((resp) => {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then((payload) => {
+            hydrateBank(payload);
+          })
+          .catch(() => {
+            const banner = document.getElementById("qbankLoadBanner");
+            if (banner) banner.style.display = "block";
+          });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

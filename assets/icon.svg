@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="특급 소방안전관리자 학습 플랫폼 아이콘">
+  <rect width="128" height="128" rx="26" fill="#102a43"/>
+  <path d="M64 16L104 32V62C104 88 86 106 64 114C42 106 24 88 24 62V32L64 16Z" fill="#1e3a5f" stroke="#f8fafc" stroke-width="4"/>
+  <path d="M64 34C73 48 84 56 84 73C84 85 75 94 64 94C53 94 44 85 44 73C44 64 49 56 54 50C53 57 57 62 61 63C58 53 60 43 64 34Z" fill="#dc2626"/>
+  <path d="M64 56C69 63 73 68 73 76C73 82 69 86 64 86C59 86 55 82 55 76C55 71 58 66 64 56Z" fill="#fbbf24"/>
+</svg>

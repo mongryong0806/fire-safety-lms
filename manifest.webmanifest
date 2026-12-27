@@ -1,0 +1,19 @@
+{
+  "name": "특급 소방안전관리자 맞춤형 학습 플랫폼",
+  "short_name": "특급소방 LMS",
+  "description": "특급 소방안전관리자 1차·2차·실무능력평가 대비 오프라인 PWA 학습 플랫폼",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#102a43",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
