@@ -1,19 +1,17 @@
 {
-  "name": "특급 소방안전관리자 맞춤형 학습 플랫폼",
-  "short_name": "특급소방 LMS",
-  "description": "특급 소방안전관리자 1차·2차·실무능력평가 대비 오프라인 PWA 학습 플랫폼",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f6f9",
-  "theme_color": "#102a43",
-  "lang": "ko",
-  "icons": [
-    {
-      "src": "./assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+  "id":"./",
+  "name":"FirePass Pro · 특급 소방안전관리자 LMS v3.0",
+  "short_name":"FirePass Pro",
+  "description":"특급 소방안전관리자 시험 대비 오프라인 개인 학습 공간",
+  "lang":"ko",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f6f8fb",
+  "theme_color":"#ffffff",
+  "icons":[
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"},
+    {"src":"./firepass.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
   ]
 }
